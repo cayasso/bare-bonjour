@@ -1,0 +1,62 @@
+{
+  "name": "bare-bonjour",
+  "version": "0.0.0",
+  "description": "Bonjour (mDNS and DNS-SD) service discovery for Bare",
+  "exports": {
+    "./package": "./package.json",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "imports": {
+    "#platform": {
+      "android": "bare-bonjour-android",
+      "darwin": "bare-bonjour-apple",
+      "ios": "bare-bonjour-apple",
+      "linux": "bare-bonjour-linux",
+      "win32": "bare-bonjour-windows",
+      "default": "./lib/unsupported.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib"
+  ],
+  "scripts": {
+    "format": "prettier --write . && lunte --fix",
+    "lint": "prettier --check . && lunte",
+    "test": "bare test/example.js && bare-native-test --build-config test/build.js --defer bare-cov test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cayasso/bare-bonjour.git"
+  },
+  "author": "Holepunch",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/cayasso/bare-bonjour/issues"
+  },
+  "homepage": "https://github.com/cayasso/bare-bonjour#readme",
+  "dependencies": {
+    "b4a": "^1.9.0",
+    "bare-bonjour-android": "github:cayasso/bare-bonjour-android#a0c770646f207572460a7d3de7b013f082d5096e",
+    "bare-bonjour-apple": "github:cayasso/bare-bonjour-apple#971b26070b542f41e7cdbefc5362029d78accca7",
+    "bare-bonjour-linux": "github:cayasso/bare-bonjour-linux#daf3f10e5358f14dc422333af9e75bc3365fd9c9",
+    "bare-bonjour-windows": "github:cayasso/bare-bonjour-windows#f5db5c45658fba6b5e385e3ea1c943e0851ec8a3",
+    "bare-events": "^2.9.2"
+  },
+  "devDependencies": {
+    "bare-fs": "^4.8.1",
+    "bare-native": "^0.3.6",
+    "bare-native-test": "^0.3.1",
+    "bare-os": "^3.9.3",
+    "bare-process": "^4.5.1",
+    "bare-subprocess": "^5.2.3",
+    "brittle": "^4.6.1",
+    "lunte": "^1.6.0",
+    "prettier": "^3.9.1",
+    "prettier-config-holepunch": "^2.0.0"
+  }
+}
